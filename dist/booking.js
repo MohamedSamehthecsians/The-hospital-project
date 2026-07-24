@@ -229,5 +229,4 @@ setInterval(checkExpirations, 5000);
 applyTheme(currentTheme);
 applyLanguage(currentLang);
 checkExpirations();
-export {};
 //# sourceMappingURL=booking.js.map

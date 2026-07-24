@@ -100,5 +100,4 @@ if (themeBtn) {
 }
 applyTheme(currentTheme);
 applyLanguage(currentLang);
-export {};
 //# sourceMappingURL=about.js.map

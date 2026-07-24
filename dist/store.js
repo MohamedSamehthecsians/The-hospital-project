@@ -250,5 +250,4 @@ themeBtn.addEventListener("click", () => {
 });
 applyLanguage(currentLang);
 applyTheme(currentTheme);
-export {};
 //# sourceMappingURL=store.js.map

@@ -112,5 +112,4 @@ if (themeBtn) {
 }
 applyTheme(currentTheme);
 applyLanguage(currentLang);
-export {};
 //# sourceMappingURL=services.js.map
