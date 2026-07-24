@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد - مستشفى الحديدي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./style/booking.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-primary navbar-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html" id="nav-title">مستشفى الأمل</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html" id="nav-home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html" id="nav-services">الخدمات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html" id="nav-about">نبذة عنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="booking.html" id="nav-booking">احجز موعد</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-light btn-sm" id="lang-btn">English</button>
+                    <button class="btn btn-warning btn-sm" id="theme-btn">Dark Mode</button>
+                    <button class="btn btn-info text-white btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#bookingsDrawer" id="view-bookings-btn">
+                        عرض الحجوزات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="booking-hero text-center text-white d-flex align-items-center justify-content-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold" id="booking-hero-title">حجز موعد جديد</h1>
+            <p class="lead" id="booking-hero-subtitle">اختر التخصص والدكتور المناسب واحصل على رقم حجزك فوراً</p>
+        </div>
+    </header>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card p-4 sh border-0">
+                        <form id="booking-form">
+                            <div class="mb-3">
+                                <label for="patient-name" class="form-label fw-bold" id="label-name">اسم المريض</label>
+                                <input type="text" class="form-control" id="patient-name" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="specialty-select" class="form-label fw-bold" id="label-specialty">التخصص</label>
+                                <select class="form-select" id="specialty-select" required>
+                                    <option value="" selected disabled id="opt-select-spec">اختر التخصص</option>
+                                    <option value="cardiology" id="opt-cardio">القلب والأوعية الدموية</option>
+                                    <option value="pediatrics" id="opt-pedia">طب الأطفال</option>
+                                    <option value="orthopedics" id="opt-ortho">جراحة العظام</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="doctor-select" class="form-label fw-bold" id="label-doctor">الدكتور</label>
+                                <select class="form-select" id="doctor-select" required disabled>
+                                    <option value="" selected disabled id="opt-select-doc">اختر الدكتور أولاً من التخصص</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 fw-bold mt-3" id="submit-btn">تأكيد الحجز</button>
+                        </form>
+
+                        <div id="ticket-result" class="mt-4 p-3 bg-light rounded text-center d-none">
+                            <h4 class="text-success fw-bold" id="ticket-success-title">تم الحجز بنجاح!</h4>
+                            <p class="mb-1" id="ticket-num-label">رقم حجزك هو:</p>
+                            <span class="display-3 fw-bold text-primary" id="ticket-number">#1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="bookingsDrawer">
+        <div class="offcanvas-header bg-primary text-white">
+            <h5 class="offcanvas-title" id="drawer-title">قائمة الحجوزات الحالية</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="bookings-list" class="d-flex flex-column gap-3">
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-primary text-white text-center py-3 mt-auto">
+        <div class="container">
+            <p class="mb-0" id="footer-text">&copy; 2026 مستشفى الأمل - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./dist/booking.js"></script>
+</body>
+</html>

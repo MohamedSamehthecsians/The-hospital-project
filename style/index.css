@@ -1,0 +1,89 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --card-bg: #ffffff;
+    --card-text: #333333;
+    --primary-color: #0d6efd;
+    --shadows-color: #0d6efd;
+    --hero-overlay: rgba(13, 110, 253, 0.75);
+}
+
+body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --card-bg: #1e1e1e;
+    --card-text: #e0e0e0;
+    --primary-color: #1e1e1e;
+    --shadows-color: #ffba00;
+    --hero-overlay: rgba(18, 18, 18, 0.85)
+}
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+nav{
+    position: sticky !important;
+    z-index: 99;
+    top: 0;
+    left: 0;
+}
+.hero-section {
+    position: relative;
+    background-image: url('https://marketplace.canva.com/MADmTGMAEs0/1/thumbnail_large/canva-view-down-hospital-corridor.-MADmTGMAEs0.jpg'); /* مسار صورة الخلفية */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 350px;
+    padding: 60px 20px;
+    overflow: hidden;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--hero-overlay); /* طبقة أزرق شفافة للبهتان */
+    z-index: 1;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 2; /* عشان الكلام والزرار يظهروا فوق الطبقة الشفافة */
+}
+.hero-section {
+    background-color: var(--primary-color);
+    min-height: 350px;
+    padding: 60px 20px;
+}
+.card {
+    background-color: var(--card-bg);
+    color: var(--card-text);
+    border: 1px solid rgba(0, 0, 0, 0.125);
+}
+body.dark-mode .card {
+    border-color: #333333;
+}
+body.dark-mode .card .card-title {
+    color: #6ea8fe !important;
+}
+body.dark-mode #services-title {
+    color: #6ea8fe !important;
+}
+.sh{
+    transition: transform 300ms ease;
+    box-shadow: 0px 5px 20px 5px var(--shadows-color);
+    border-radius: 10px;
+}
+.sh:hover{
+    transform: translateY(-20px) scale(1.09);
+    transition: transform 300ms ease;
+}
