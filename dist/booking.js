@@ -20,7 +20,7 @@ const arBooking = {
     ticketSuccessTitle: "تم الحجز بنجاح!",
     ticketNumLabel: "رقم حجزك هو:",
     drawerTitle: "قائمة الحجوزات الحالية",
-    footerText: "© 2026 مستشفى الأمل - جميع الحقوق محفوظة",
+    footerText: "© 2026 مستشفى الحديدي - جميع الحقوق محفوظة",
     themeBtnDark: "الوضع الداكن",
     themeBtnLight: "الوضع الفاتح"
 };
@@ -46,7 +46,7 @@ const enBooking = {
     ticketSuccessTitle: "Booking Successful!",
     ticketNumLabel: "Your booking number is:",
     drawerTitle: "Current Bookings List",
-    footerText: "© 2026 Hope Hospital - All Rights Reserved",
+    footerText: "© 2026 El Hadedee Hospital - All Rights Reserved",
     themeBtnDark: "Dark Mode",
     themeBtnLight: "Light Mode"
 };
@@ -229,4 +229,5 @@ setInterval(checkExpirations, 5000);
 applyTheme(currentTheme);
 applyLanguage(currentLang);
 checkExpirations();
+export {};
 //# sourceMappingURL=booking.js.map

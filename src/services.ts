@@ -45,7 +45,7 @@ const arServices: TranslationServices = {
     s5Desc: "أحدث أجهزة الأشعة المقطعية والرنين المغناطيسي والموجات الصوتية لتشخيص دقيق.",
     s6Title: "الصيدلية الداخلية",
     s6Desc: "توفير كافة الأدوية والمستلزمات الطبية الموصوفة على مدار 24 ساعة لخدمة المرضى.",
-    footerText: "© 2026 مستشفى الأمل - جميع الحقوق محفوظة",
+    footerText: "© 2026 مستشفى الحديدي - جميع الحقوق محفوظة",
     themeBtnDark: "الوضع الداكن",
     themeBtnLight: "الوضع الفاتح"
 };
@@ -71,7 +71,7 @@ const enServices: TranslationServices = {
     s5Desc: "Modern CT scans, MRI, and Ultrasound imaging for accurate diagnostic results.",
     s6Title: "In-House Pharmacy",
     s6Desc: "Providing all prescribed medical supplies and medications 24/7 for patient care.",
-    footerText: "© 2026 Hope Hospital - All Rights Reserved",
+    footerText: "© 2026 El Hadedee Hospital - All Rights Reserved",
     themeBtnDark: "Dark Mode",
     themeBtnLight: "Light Mode"
 };

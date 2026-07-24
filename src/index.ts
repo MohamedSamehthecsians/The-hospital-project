@@ -37,7 +37,7 @@ const ar: Translation = {
     card2Desc: "تشخيص ودقة عالية مع أحدث الأجهزة في مختلف التخصصات الطبية.",
     card3Title: "العناية المركزة",
     card3Desc: "وحدات تجهيز متطورة ومتابعة دقيقة للحالات التي تتطلب رعاية خاصة.",
-    footerText: "© 2026 مستشفى الأمل - جميع الحقوق محفوظة",
+    footerText: "© 2026 مستشفى الحديدي - جميع الحقوق محفوظة",
     themeBtnDark: "الوضع الداكن",
     themeBtnLight: "الوضع الفاتح"
 };
@@ -59,7 +59,7 @@ const en: Translation = {
     card2Desc: "High diagnostic accuracy using modern devices across specialties.",
     card3Title: "Intensive Care",
     card3Desc: "Advanced units and precise tracking for critical patient care.",
-    footerText: "© 2026 Hope Hospital - All Rights Reserved",
+    footerText: "© 2026 El Hadedee Hospital - All Rights Reserved",
     themeBtnDark: "Dark Mode",
     themeBtnLight: "Light Mode"
 };
