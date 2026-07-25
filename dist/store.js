@@ -217,7 +217,6 @@ function renderCart() {
         });
     });
 }
-// معالجة الضغط على زر تأكيد الطلب
 if (checkoutBtn) {
     checkoutBtn.addEventListener("click", () => {
         const data = currentLang === "ar" ? ar : en;
@@ -225,10 +224,8 @@ if (checkoutBtn) {
             alert(data.emptyCartWarning);
             return;
         }
-        // 1. تفريغ السلة وحفظ الحادثة في LocalStorage
         cart = [];
         saveCart();
-        // 2. إغلاق الـ Offcanvas التابع لـ Bootstrap إن وجد
         const cartOffcanvasEl = document.getElementById("cartOffcanvas");
         if (cartOffcanvasEl && window.bootstrap) {
             const bsOffcanvas = window.bootstrap.Offcanvas.getInstance(cartOffcanvasEl);
@@ -236,7 +233,6 @@ if (checkoutBtn) {
                 bsOffcanvas.hide();
             }
         }
-        // 3. إظهار رسالة النجاح
         alert(data.checkoutSuccessMsg);
     });
 }

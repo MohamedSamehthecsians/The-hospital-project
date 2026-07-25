@@ -191,60 +191,78 @@ function applyTheme(theme: string): void {
     updateThemeBtnText();
 }
 
+function updateDoctorOptions(): void {
+    if (!specialtySelect || !doctorSelect) return;
+    const selectedSpec = specialtySelect.value;
+    if (!selectedSpec) return;
+
+    const docs = doctorsData[selectedSpec] || [];
+    const savedDocValue = doctorSelect.value;
+
+    doctorSelect.innerHTML = `<option value="" disabled ${!savedDocValue ? "selected" : ""}>${currentLang === "ar" ? "اختر الدكتور" : "Select Doctor"}</option>`;
+    
+    docs.forEach(doc => {
+        const opt = document.createElement("option");
+        opt.value = doc.id;
+        opt.textContent = currentLang === "ar" ? doc.nameAr : doc.nameEn;
+        if (doc.id === savedDocValue) {
+            opt.selected = true;
+        }
+        doctorSelect.appendChild(opt);
+    });
+}
+
+function setText(id: string, text: string): void {
+    const el = document.getElementById(id);
+    if (el) {
+        el.innerText = text;
+    }
+}
+
 function applyLanguage(lang: string): void {
     const data = lang === "ar" ? arBooking : enBooking;
 
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
-    (document.getElementById("nav-title") as HTMLElement).innerText = data.navTitle;
-    (document.getElementById("nav-home") as HTMLElement).innerText = data.navHome;
-    (document.getElementById("nav-services") as HTMLElement).innerText = data.navServices;
-    (document.getElementById("nav-about") as HTMLElement).innerText = data.navAbout;
-    (document.getElementById("nav-booking") as HTMLElement).innerText = data.navBooking;
-    (document.getElementById("nav-store") as HTMLElement).innerText = data.navStore;
-    (document.getElementById("view-bookings-btn") as HTMLElement).innerText = data.viewBookingsBtn;
+    setText("nav-title", data.navTitle);
+    setText("nav-home", data.navHome);
+    setText("nav-services", data.navServices);
+    setText("nav-about", data.navAbout);
+    setText("nav-booking", data.navBooking);
+    setText("nav-store", data.navStore);
+    setText("view-bookings-btn", data.viewBookingsBtn);
 
-    (document.getElementById("booking-hero-title") as HTMLElement).innerText = data.heroTitle;
-    (document.getElementById("booking-hero-subtitle") as HTMLElement).innerText = data.heroSubtitle;
+    setText("booking-hero-title", data.heroTitle);
+    setText("booking-hero-subtitle", data.heroSubtitle);
 
-    (document.getElementById("label-name") as HTMLElement).innerText = data.labelName;
-    (document.getElementById("label-specialty") as HTMLElement).innerText = data.labelSpecialty;
-    (document.getElementById("label-doctor") as HTMLElement).innerText = data.labelDoctor;
+    setText("label-name", data.labelName);
+    setText("label-specialty", data.labelSpecialty);
+    setText("label-doctor", data.labelDoctor);
 
-    (document.getElementById("opt-select-spec") as HTMLElement).innerText = data.optSelectSpec;
-    (document.getElementById("opt-cardio") as HTMLElement).innerText = data.optCardio;
-    (document.getElementById("opt-pedia") as HTMLElement).innerText = data.optPedia;
-    (document.getElementById("opt-ortho") as HTMLElement).innerText = data.optOrtho;
-    (document.getElementById("opt-select-doc") as HTMLElement).innerText = data.optSelectDoc;
+    setText("opt-select-spec", data.optSelectSpec);
+    setText("opt-cardio", data.optCardio);
+    setText("opt-pedia", data.optPedia);
+    setText("opt-ortho", data.optOrtho);
+    setText("opt-select-doc", data.optSelectDoc);
 
-    (document.getElementById("submit-btn") as HTMLElement).innerText = data.submitBtn;
-    (document.getElementById("ticket-success-title") as HTMLElement).innerText = data.ticketSuccessTitle;
-    (document.getElementById("ticket-num-label") as HTMLElement).innerText = data.ticketNumLabel;
-    (document.getElementById("drawer-title") as HTMLElement).innerText = data.drawerTitle;
-    (document.getElementById("footer-text") as HTMLElement).innerText = data.footerText;
+    setText("submit-btn", data.submitBtn);
+    setText("ticket-success-title", data.ticketSuccessTitle);
+    setText("ticket-num-label", data.ticketNumLabel);
+    setText("drawer-title", data.drawerTitle);
+    setText("footer-text", data.footerText);
 
     if (langBtn) langBtn.innerText = lang === "ar" ? "English" : "عربي";
 
     localStorage.setItem("hospital_lang", lang);
     updateThemeBtnText();
+    updateDoctorOptions();
     renderBookings();
 }
 
 specialtySelect?.addEventListener("change", () => {
-    const selectedSpec = specialtySelect.value;
-    const docs = doctorsData[selectedSpec] || [];
-
-    doctorSelect.innerHTML = `<option value="" selected disabled>${currentLang === "ar" ? "اختر الدكتور" : "Select Doctor"}</option>`;
-    
-    docs.forEach(doc => {
-        const opt = document.createElement("option");
-        opt.value = doc.id;
-        opt.textContent = currentLang === "ar" ? doc.nameAr : doc.nameEn;
-        doctorSelect.appendChild(opt);
-    });
-
     doctorSelect.disabled = false;
+    updateDoctorOptions();
 });
 
 bookingForm?.addEventListener("submit", (e) => {
@@ -255,7 +273,7 @@ bookingForm?.addEventListener("submit", (e) => {
     const specKey = specialtySelect.value;
     const docId = doctorSelect.value;
 
-    const docObj = doctorsData[specKey].find(d => d.id === docId);
+    const docObj = doctorsData[specKey]?.find(d => d.id === docId);
     if (!docObj) return;
 
     const now = Date.now();
@@ -265,13 +283,14 @@ bookingForm?.addEventListener("submit", (e) => {
     }
 
     const expiryTime = now + (docObj.durationMinutes * 60 * 1000);
-    const specOption = specialtySelect.options[specialtySelect.selectedIndex];
+    const specOptionAr = arBooking[`opt${specKey.charAt(0).toUpperCase() + specKey.slice(1)}` as keyof TranslationBooking] || specKey;
+    const specOptionEn = enBooking[`opt${specKey.charAt(0).toUpperCase() + specKey.slice(1)}` as keyof TranslationBooking] || specKey;
 
     const newBooking: Booking = {
         id: bookingCounter,
         patientName: patientName,
-        specialtyAr: currentLang === "ar" ? specOption.text : arBooking[specKey as keyof TranslationBooking] || specOption.text,
-        specialtyEn: currentLang === "en" ? specOption.text : enBooking[specKey as keyof TranslationBooking] || specOption.text,
+        specialtyAr: String(specOptionAr),
+        specialtyEn: String(specOptionEn),
         doctorNameAr: docObj.nameAr,
         doctorNameEn: docObj.nameEn,
         expiryTime: expiryTime

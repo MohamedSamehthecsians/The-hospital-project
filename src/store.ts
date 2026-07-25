@@ -257,16 +257,13 @@ function renderCart(): void {
         `;
         cartItemsList.appendChild(row);
     });
-    
     cartTotalPrice.innerText = totalSum.toString();
-    
     document.querySelectorAll(".btn-plus").forEach(btn => {
         btn.addEventListener("click", (e) => {
             const id = Number((e.currentTarget as HTMLElement).getAttribute("data-id"));
             addToCart(id);
         });
     });
-    
     document.querySelectorAll(".btn-minus").forEach(btn => {
         btn.addEventListener("click", (e) => {
             const id = Number((e.currentTarget as HTMLElement).getAttribute("data-id"));
@@ -274,8 +271,6 @@ function renderCart(): void {
         });
     });
 }
-
-// معالجة الضغط على زر تأكيد الطلب
 if (checkoutBtn) {
     checkoutBtn.addEventListener("click", () => {
         const data = currentLang === "ar" ? ar : en;
@@ -284,12 +279,8 @@ if (checkoutBtn) {
             alert(data.emptyCartWarning);
             return;
         }
-
-        // 1. تفريغ السلة وحفظ الحادثة في LocalStorage
         cart = [];
         saveCart();
-
-        // 2. إغلاق الـ Offcanvas التابع لـ Bootstrap إن وجد
         const cartOffcanvasEl = document.getElementById("cartOffcanvas");
         if (cartOffcanvasEl && (window as any).bootstrap) {
             const bsOffcanvas = (window as any).bootstrap.Offcanvas.getInstance(cartOffcanvasEl);
@@ -297,21 +288,16 @@ if (checkoutBtn) {
                 bsOffcanvas.hide();
             }
         }
-
-        // 3. إظهار رسالة النجاح
         alert(data.checkoutSuccessMsg);
     });
 }
-
 langBtn.addEventListener("click", () => {
     currentLang = currentLang === "ar" ? "en" : "ar";
     applyLanguage(currentLang);
 });
-
 themeBtn.addEventListener("click", () => {
     currentTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
     applyTheme(currentTheme);
 });
-
 applyLanguage(currentLang);
 applyTheme(currentTheme);

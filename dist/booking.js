@@ -130,49 +130,67 @@ function applyTheme(theme) {
     localStorage.setItem("hospital_theme", theme);
     updateThemeBtnText();
 }
-function applyLanguage(lang) {
-    const data = lang === "ar" ? arBooking : enBooking;
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.getElementById("nav-title").innerText = data.navTitle;
-    document.getElementById("nav-home").innerText = data.navHome;
-    document.getElementById("nav-services").innerText = data.navServices;
-    document.getElementById("nav-about").innerText = data.navAbout;
-    document.getElementById("nav-booking").innerText = data.navBooking;
-    document.getElementById("nav-store").innerText = data.navStore;
-    document.getElementById("view-bookings-btn").innerText = data.viewBookingsBtn;
-    document.getElementById("booking-hero-title").innerText = data.heroTitle;
-    document.getElementById("booking-hero-subtitle").innerText = data.heroSubtitle;
-    document.getElementById("label-name").innerText = data.labelName;
-    document.getElementById("label-specialty").innerText = data.labelSpecialty;
-    document.getElementById("label-doctor").innerText = data.labelDoctor;
-    document.getElementById("opt-select-spec").innerText = data.optSelectSpec;
-    document.getElementById("opt-cardio").innerText = data.optCardio;
-    document.getElementById("opt-pedia").innerText = data.optPedia;
-    document.getElementById("opt-ortho").innerText = data.optOrtho;
-    document.getElementById("opt-select-doc").innerText = data.optSelectDoc;
-    document.getElementById("submit-btn").innerText = data.submitBtn;
-    document.getElementById("ticket-success-title").innerText = data.ticketSuccessTitle;
-    document.getElementById("ticket-num-label").innerText = data.ticketNumLabel;
-    document.getElementById("drawer-title").innerText = data.drawerTitle;
-    document.getElementById("footer-text").innerText = data.footerText;
-    if (langBtn)
-        langBtn.innerText = lang === "ar" ? "English" : "عربي";
-    localStorage.setItem("hospital_lang", lang);
-    updateThemeBtnText();
-    renderBookings();
-}
-specialtySelect?.addEventListener("change", () => {
+function updateDoctorOptions() {
+    if (!specialtySelect || !doctorSelect)
+        return;
     const selectedSpec = specialtySelect.value;
+    if (!selectedSpec)
+        return;
     const docs = doctorsData[selectedSpec] || [];
-    doctorSelect.innerHTML = `<option value="" selected disabled>${currentLang === "ar" ? "اختر الدكتور" : "Select Doctor"}</option>`;
+    const savedDocValue = doctorSelect.value;
+    doctorSelect.innerHTML = `<option value="" disabled ${!savedDocValue ? "selected" : ""}>${currentLang === "ar" ? "اختر الدكتور" : "Select Doctor"}</option>`;
     docs.forEach(doc => {
         const opt = document.createElement("option");
         opt.value = doc.id;
         opt.textContent = currentLang === "ar" ? doc.nameAr : doc.nameEn;
+        if (doc.id === savedDocValue) {
+            opt.selected = true;
+        }
         doctorSelect.appendChild(opt);
     });
+}
+function setText(id, text) {
+    const el = document.getElementById(id);
+    if (el) {
+        el.innerText = text;
+    }
+}
+function applyLanguage(lang) {
+    const data = lang === "ar" ? arBooking : enBooking;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    setText("nav-title", data.navTitle);
+    setText("nav-home", data.navHome);
+    setText("nav-services", data.navServices);
+    setText("nav-about", data.navAbout);
+    setText("nav-booking", data.navBooking);
+    setText("nav-store", data.navStore);
+    setText("view-bookings-btn", data.viewBookingsBtn);
+    setText("booking-hero-title", data.heroTitle);
+    setText("booking-hero-subtitle", data.heroSubtitle);
+    setText("label-name", data.labelName);
+    setText("label-specialty", data.labelSpecialty);
+    setText("label-doctor", data.labelDoctor);
+    setText("opt-select-spec", data.optSelectSpec);
+    setText("opt-cardio", data.optCardio);
+    setText("opt-pedia", data.optPedia);
+    setText("opt-ortho", data.optOrtho);
+    setText("opt-select-doc", data.optSelectDoc);
+    setText("submit-btn", data.submitBtn);
+    setText("ticket-success-title", data.ticketSuccessTitle);
+    setText("ticket-num-label", data.ticketNumLabel);
+    setText("drawer-title", data.drawerTitle);
+    setText("footer-text", data.footerText);
+    if (langBtn)
+        langBtn.innerText = lang === "ar" ? "English" : "عربي";
+    localStorage.setItem("hospital_lang", lang);
+    updateThemeBtnText();
+    updateDoctorOptions();
+    renderBookings();
+}
+specialtySelect?.addEventListener("change", () => {
     doctorSelect.disabled = false;
+    updateDoctorOptions();
 });
 bookingForm?.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -180,7 +198,7 @@ bookingForm?.addEventListener("submit", (e) => {
     const patientName = document.getElementById("patient-name").value;
     const specKey = specialtySelect.value;
     const docId = doctorSelect.value;
-    const docObj = doctorsData[specKey].find(d => d.id === docId);
+    const docObj = doctorsData[specKey]?.find(d => d.id === docId);
     if (!docObj)
         return;
     const now = Date.now();
@@ -189,12 +207,13 @@ bookingForm?.addEventListener("submit", (e) => {
         localStorage.setItem("hospital_first_booking_time", firstBookingTime.toString());
     }
     const expiryTime = now + (docObj.durationMinutes * 60 * 1000);
-    const specOption = specialtySelect.options[specialtySelect.selectedIndex];
+    const specOptionAr = arBooking[`opt${specKey.charAt(0).toUpperCase() + specKey.slice(1)}`] || specKey;
+    const specOptionEn = enBooking[`opt${specKey.charAt(0).toUpperCase() + specKey.slice(1)}`] || specKey;
     const newBooking = {
         id: bookingCounter,
         patientName: patientName,
-        specialtyAr: currentLang === "ar" ? specOption.text : arBooking[specKey] || specOption.text,
-        specialtyEn: currentLang === "en" ? specOption.text : enBooking[specKey] || specOption.text,
+        specialtyAr: String(specOptionAr),
+        specialtyEn: String(specOptionEn),
         doctorNameAr: docObj.nameAr,
         doctorNameEn: docObj.nameEn,
         expiryTime: expiryTime
